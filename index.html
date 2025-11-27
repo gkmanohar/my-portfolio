@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gonnabathula Manohar | Cyber Security Portfolio</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Three.js (For 3D Effects) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        mono: ['Space Grotesk', 'monospace'],
+                    },
+                    colors: {
+                        gold: {
+                            100: '#F9F1D8',
+                            300: '#EEDC9A',
+                            400: '#D4AF37', // Classic Gold
+                            500: '#B5952F',
+                            600: '#8C7324',
+                        },
+                        dark: '#050505',
+                        card: '#0a0a0a', 
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050505;
+            color: #e5e5e5;
+            overflow-x: hidden;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #000;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37; 
+        }
+
+        /* 3D Canvas Background */
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.6; /* Slight transparency so text pops */
+        }
+
+        /* Glassmorphism Classes */
+        .glass {
+            background: rgba(20, 20, 20, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .glass-card {
+            background: rgba(15, 15, 15, 0.6);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(212, 175, 55, 0.1); /* Subtle gold border */
+            transition: all 0.4s ease;
+        }
+        
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(212, 175, 55, 0.5);
+            box-shadow: 0 10px 40px -10px rgba(212, 175, 55, 0.15);
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(12px);
+            z-index: 100;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .modal-overlay.open {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: #0a0a0a;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            width: 95%;
+            max-width: 900px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: 1.5rem;
+            transform: scale(0.95);
+            transition: transform 0.3s ease;
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-overlay.open .modal-content {
+            transform: scale(1);
+        }
+
+        /* Gradient Text */
+        .text-gradient-gold {
+            background: linear-gradient(135deg, #F9F1D8 0%, #D4AF37 50%, #B5952F 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Nav Link Animation */
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: #D4AF37;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Custom Selection Color */
+        ::selection {
+            background: rgba(212, 175, 55, 0.3);
+            color: #fff;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold-500 selection:text-white">
+
+    <!-- 3D Background Container -->
+    <div id="canvas-container"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass transition-all duration-300 border-b border-white/5" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0 cursor-pointer group" onclick="window.scrollTo(0,0)">
+                    <span class="text-2xl font-bold font-mono tracking-tighter text-white group-hover:text-gold-400 transition-colors">
+                        GM<span class="text-gold-400">.</span>
+                    </span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="nav-link text-gray-300 hover:text-white px-1 py-2 text-sm font-medium transition-colors">Home</a>
+                        <a href="#about" class="nav-link text-gray-300 hover:text-white px-1 py-2 text-sm font-medium transition-colors">About</a>
+                        <a href="#projects" class="nav-link text-gray-300 hover:text-white px-1 py-2 text-sm font-medium transition-colors">Projects</a>
+                        <a href="#education" class="nav-link text-gray-300 hover:text-white px-1 py-2 text-sm font-medium transition-colors">Education</a>
+                        <a href="#contact" class="bg-gold-400 hover:bg-gold-300 text-black px-6 py-2.5 rounded-full text-sm font-bold transition-all transform hover:scale-105 shadow-[0_0_20px_rgba(212,175,55,0.3)]">Let's Talk</a>
+                    </div>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="-mr-2 flex md:hidden">
+                    <button type="button" onclick="toggleMobileMenu()" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-white/10 focus:outline-none">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div class="md:hidden hidden glass border-b border-white/5" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" onclick="toggleMobileMenu()" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="#about" onclick="toggleMobileMenu()" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">About</a>
+                <a href="#projects" onclick="toggleMobileMenu()" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Projects</a>
+                <a href="#education" onclick="toggleMobileMenu()" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Education</a>
+                <a href="#contact" onclick="toggleMobileMenu()" class="text-gold-400 block px-3 py-2 rounded-md text-base font-medium">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden pt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="text-left" data-aos="fade-right" data-aos-duration="1200">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 mb-6 text-xs font-bold tracking-widest text-gold-300 uppercase bg-gold-400/10 border border-gold-400/20 rounded-full backdrop-blur-sm">
+                        <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                        Open to Internships
+                    </div>
+                    
+                    <h1 class="text-5xl md:text-7xl font-bold tracking-tight mb-6 leading-tight font-mono">
+                        HELLO<span class="text-gold-400">,</span><br>
+                        I'M <span class="text-gradient-gold">MANOHAR</span>.
+                    </h1>
+                    
+                    <p class="text-xl text-gray-400 mb-8 max-w-lg leading-relaxed font-light">
+                        A <span class="text-white font-medium">Cyber Security</span> & Computer Science student at <span class="text-gold-400">Bharat Institute of Engineering and Technology</span>. I break code to make it stronger.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#projects" class="px-8 py-4 rounded-full bg-white text-black font-bold hover:bg-gray-200 transition-all transform hover:-translate-y-1 shadow-[0_0_20px_rgba(255,255,255,0.2)]">
+                            See My Work
+                        </a>
+                        <a href="https://github.com/gkmanohar" target="_blank" class="px-8 py-4 rounded-full border border-white/20 hover:border-white hover:bg-white/5 transition-all text-white font-medium flex items-center gap-2 group">
+                            <i data-lucide="github" class="w-5 h-5 group-hover:rotate-12 transition-transform"></i> GitHub
+                        </a>
+                    </div>
+                    
+                    <div class="mt-8 flex gap-6">
+                         <a href="https://www.linkedin.com/in/raj-manohar-b608b4378/" target="_blank" class="text-gray-400 hover:text-gold-400 transition-colors"><i data-lucide="linkedin" class="w-6 h-6"></i></a>
+                         <a href="https://www.instagram.com/gk_manohar_/" target="_blank" class="text-gray-400 hover:text-gold-400 transition-colors"><i data-lucide="instagram" class="w-6 h-6"></i></a>
+                    </div>
+                </div>
+                
+                <!-- 3D/Tech Visual Placeholder -->
+                <div class="hidden lg:block relative" data-aos="fade-left" data-aos-duration="1200" data-aos-delay="200">
+                    <div class="relative w-full aspect-square max-w-md mx-auto">
+                        <!-- Glass Card wrapping code -->
+                        <div class="glass-card rounded-2xl p-6 transform rotate-3 hover:rotate-0 transition-transform duration-500">
+                            <div class="flex items-center gap-2 mb-4 border-b border-white/10 pb-4">
+                                <div class="w-3 h-3 rounded-full bg-red-500/80"></div>
+                                <div class="w-3 h-3 rounded-full bg-yellow-500/80"></div>
+                                <div class="w-3 h-3 rounded-full bg-green-500/80"></div>
+                                <span class="ml-auto text-xs text-gray-500 font-mono">security.py</span>
+                            </div>
+                            <div class="space-y-2 font-mono text-sm">
+                                <div class="flex">
+                                    <span class="text-pink-500 w-8">1</span>
+                                    <span class="text-purple-400">class</span> <span class="text-yellow-300 ml-2">CyberStudent</span>:
+                                </div>
+                                <div class="flex">
+                                    <span class="text-pink-500 w-8">2</span>
+                                    <span class="text-blue-300 ml-4">def</span> <span class="text-yellow-300">__init__</span>(self):
+                                </div>
+                                <div class="flex">
+                                    <span class="text-pink-500 w-8">3</span>
+                                    <span class="text-blue-300 ml-8">self.name</span> = <span class="text-green-400">'Gonnabathula Manohar'</span>
+                                </div>
+                                <div class="flex">
+                                    <span class="text-pink-500 w-8">4</span>
+                                    <span class="text-blue-300 ml-8">self.college</span> = <span class="text-green-400">'BIET Hyderabad'</span>
+                                </div>
+                                <div class="flex">
+                                    <span class="text-pink-500 w-8">5</span>
+                                    <span class="text-blue-300 ml-8">self.domain</span> = <span class="text-green-400">'Cyber Security'</span>
+                                </div>
+                                <div class="flex">
+                                    <span class="text-pink-500 w-8">6</span>
+                                    <span class="text-white ml-4"></span>
+                                </div>
+                                <div class="flex">
+                                    <span class="text-pink-500 w-8">7</span>
+                                    <span class="text-blue-300 ml-4">def</span> <span class="text-yellow-300">hack</span>(self):
+                                </div>
+                                <div class="flex">
+                                    <span class="text-pink-500 w-8">8</span>
+                                    <span class="text-purple-400 ml-8">return</span> <span class="text-green-400">"Secure the Future"</span>
+                                </div>
+                                <div class="h-4 w-2 bg-gold-400 animate-pulse ml-8 mt-1"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Floating Tech Icons -->
+                        <div class="absolute -top-10 -right-10 w-20 h-20 glass-card rounded-2xl flex items-center justify-center animate-bounce" style="animation-duration: 3s;">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" class="w-10 h-10" alt="Python">
+                        </div>
+                        <div class="absolute -bottom-5 -left-5 w-16 h-16 glass-card rounded-2xl flex items-center justify-center animate-bounce" style="animation-duration: 4s; animation-delay: 1s;">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" class="w-8 h-8" alt="Linux">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+                <a href="#about" class="text-gray-500 hover:text-gold-400 transition-colors">
+                    <i data-lucide="arrow-down" class="w-6 h-6"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About & Skills Section -->
+    <section id="about" class="py-32 relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-12 gap-12 items-start">
+                
+                <!-- Image Column -->
+                <div class="md:col-span-5 relative" data-aos="fade-up">
+                    <div class="relative rounded-2xl overflow-hidden glass-card p-2">
+                        <!-- Profile Image -->
+                        <img src="myprofile.jpg" 
+                             onerror="this.src='https://images.unsplash.com/photo-1590424744252-721c5f3e99be?q=80&w=800&auto=format&fit=crop'" 
+                             alt="Gonnabathula Manohar" 
+                             class="rounded-xl w-full h-auto grayscale hover:grayscale-0 transition-all duration-700 object-cover aspect-[3/4]">
+                        
+                        <!-- Overlay Tag -->
+                        <div class="absolute bottom-6 right-6 glass px-4 py-2 rounded-lg border border-white/10">
+                            <span class="text-xs font-mono text-gold-400">CSE (Cyber Security)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Content Column -->
+                <div class="md:col-span-7 space-y-8" data-aos="fade-up" data-aos-delay="200">
+                    <div>
+                        <h2 class="text-4xl md:text-5xl font-bold mb-6 font-mono">About Me<span class="text-gold-400">.</span></h2>
+                        <p class="text-gray-400 text-lg leading-relaxed">
+                            I'm <strong>Gonnabathula Manohar</strong>, a passionate Computer Science student specializing in <strong>Cyber Security</strong> at Bharat Institute of Engineering and Technology, Hyderabad.
+                        </p>
+                        <p class="text-gray-400 text-lg leading-relaxed mt-4">
+                            Currently in my <strong>B.Tech 2nd Year</strong> (2024-2028), I am proficient in multiple programming languages and deeply interested in network security, ethical hacking, and building secure systems. I love solving complex problems and staying updated with the latest in tech.
+                        </p>
+                    </div>
+
+                    <!-- Skills Grid -->
+                    <div>
+                        <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-2">
+                            <i data-lucide="cpu" class="text-gold-400"></i> Top 10 Skills
+                        </h3>
+                        <div class="grid grid-cols-3 sm:grid-cols-5 gap-4">
+                            <!-- Skill 1 -->
+                            <div class="glass-card p-3 rounded-xl flex flex-col items-center justify-center gap-2 hover:bg-white/5 transition-colors group">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" class="w-6 h-6 group-hover:scale-110 transition-transform">
+                                <span class="text-xs text-gray-400">Python</span>
+                            </div>
+                            <!-- Skill 2 -->
+                            <div class="glass-card p-3 rounded-xl flex flex-col items-center justify-center gap-2 hover:bg-white/5 transition-colors group">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" class="w-6 h-6 group-hover:scale-110 transition-transform">
+                                <span class="text-xs text-gray-400">Java</span>
+                            </div>
+                            <!-- Skill 3 -->
+                            <div class="glass-card p-3 rounded-xl flex flex-col items-center justify-center gap-2 hover:bg-white/5 transition-colors group">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" class="w-6 h-6 group-hover:scale-110 transition-transform">
+                                <span class="text-xs text-gray-400">C++</span>
+                            </div>
+                            <!-- Skill 4 -->
+                            <div class="glass-card p-3 rounded-xl flex flex-col items-center justify-center gap-2 hover:bg-white/5 transition-colors group">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" class="w-6 h-6 group-hover:scale-110 transition-transform">
+                                <span class="text-xs text-gray-400">C</span>
+                            </div>
+                            <!-- Skill 5 -->
+                            <div class="glass-card p-3 rounded-xl flex flex-col items-center justify-center gap-2 hover:bg-white/5 transition-colors group">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" class="w-6 h-6 group-hover:scale-110 transition-transform">
+                                <span class="text-xs text-gray-400">Linux</span>
+                            </div>
+                            <!-- Skill 6 -->
+                            <div class="glass-card p-3 rounded-xl flex flex-col items-center justify-center gap-2 hover:bg-white/5 transition-colors group">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" class="w-6 h-6 group-hover:scale-110 transition-transform">
+                                <span class="text-xs text-gray-400">JavaScript</span>
+                            </div>
+                            <!-- Skill 7 -->
+                            <div class="glass-card p-3 rounded-xl flex flex-col items-center justify-center gap-2 hover:bg-white/5 transition-colors group">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" class="w-6 h-6 group-hover:scale-110 transition-transform">
+                                <span class="text-xs text-gray-400">SQL</span>
+                            </div>
+                            <!-- Skill 8 -->
+                            <div class="glass-card p-3 rounded-xl flex flex-col items-center justify-center gap-2 hover:bg-white/5 transition-colors group">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" class="w-6 h-6 group-hover:scale-110 transition-transform">
+                                <span class="text-xs text-gray-400">HTML5</span>
+                            </div>
+                            <!-- Skill 9 -->
+                            <div class="glass-card p-3 rounded-xl flex flex-col items-center justify-center gap-2 hover:bg-white/5 transition-colors group">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" class="w-6 h-6 group-hover:scale-110 transition-transform">
+                                <span class="text-xs text-gray-400">Git</span>
+                            </div>
+                             <!-- Skill 10 -->
+                             <div class="glass-card p-3 rounded-xl flex flex-col items-center justify-center gap-2 hover:bg-white/5 transition-colors group">
+                                <i data-lucide="shield" class="w-6 h-6 text-gold-400 group-hover:scale-110 transition-transform"></i>
+                                <span class="text-xs text-gray-400">Security</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="py-32 relative">
+         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl md:text-5xl font-bold mb-16 text-center font-mono" data-aos="fade-up">My Education<span class="text-gold-400">.</span></h2>
+            
+            <div class="space-y-12">
+                
+                <!-- Education Item 1: B.Tech -->
+                <div class="relative pl-8 border-l border-white/10" data-aos="fade-left">
+                    <span class="absolute -left-[9px] top-0 h-4 w-4 rounded-full bg-black border-2 border-gold-400"></span>
+                    <div class="glass-card p-6 rounded-xl hover:border-gold-400/50 transition-colors">
+                        <div class="flex flex-wrap justify-between items-start gap-4 mb-2">
+                            <div>
+                                <h3 class="text-xl font-bold text-white">B.Tech in Computer Science</h3>
+                                <p class="text-gold-400 font-medium">Bharat Institute of Engineering and Technology</p>
+                                <p class="text-sm text-gray-500">Ibrahimpatnam, Hyderabad</p>
+                            </div>
+                            <span class="text-xs font-mono bg-white/5 px-2 py-1 rounded text-gray-400">2024 - 2028</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-4">Specialization in <strong>Cyber Security</strong>. Currently in 2nd Year.</p>
+                    </div>
+                </div>
+
+                <!-- Education Item 2: 11th-12th -->
+                <div class="relative pl-8 border-l border-white/10" data-aos="fade-left" data-aos-delay="100">
+                    <span class="absolute -left-[9px] top-0 h-4 w-4 rounded-full bg-black border-2 border-gray-600 group-hover:border-gold-400"></span>
+                    <div class="glass-card p-6 rounded-xl hover:border-gold-400/50 transition-colors">
+                        <div class="flex flex-wrap justify-between items-start gap-4 mb-2">
+                            <div>
+                                <h3 class="text-xl font-bold text-white">Intermediate (11th - 12th)</h3>
+                                <p class="text-gold-400 font-medium">St. Andrews High School (CBSE)</p>
+                                <p class="text-sm text-gray-500">Bowenpally</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-400 text-sm">Completed Higher Secondary Education under CBSE board.</p>
+                    </div>
+                </div>
+
+                <!-- Education Item 3: 8th-10th -->
+                <div class="relative pl-8 border-l border-white/10" data-aos="fade-left" data-aos-delay="200">
+                    <span class="absolute -left-[9px] top-0 h-4 w-4 rounded-full bg-black border-2 border-gray-600"></span>
+                    <div class="glass-card p-6 rounded-xl hover:border-gold-400/50 transition-colors">
+                        <div class="flex flex-wrap justify-between items-start gap-4 mb-2">
+                            <div>
+                                <h3 class="text-xl font-bold text-white">High School (8th - 10th)</h3>
+                                <p class="text-gold-400 font-medium">Sri Chaitanya School (State Board)</p>
+                                <p class="text-sm text-gray-500">Kompally</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-400 text-sm">Secondary School Education.</p>
+                    </div>
+                </div>
+
+                <!-- Education Item 4: PP1-7th -->
+                <div class="relative pl-8 border-l border-white/10" data-aos="fade-left" data-aos-delay="300">
+                    <span class="absolute -left-[9px] top-0 h-4 w-4 rounded-full bg-black border-2 border-gray-600"></span>
+                    <div class="glass-card p-6 rounded-xl hover:border-gold-400/50 transition-colors">
+                        <div class="flex flex-wrap justify-between items-start gap-4 mb-2">
+                            <div>
+                                <h3 class="text-xl font-bold text-white">Primary School (PP1 - 7th)</h3>
+                                <p class="text-gold-400 font-medium">Sherwood Public School (ICSE)</p>
+                                <p class="text-sm text-gray-500">Petbasheerabad</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-400 text-sm">Foundation years completed under ICSE curriculum.</p>
+                    </div>
+                </div>
+
+            </div>
+         </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-32 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 px-2">
+                <div data-aos="fade-right">
+                    <h2 class="text-4xl md:text-5xl font-bold font-mono">Projects<span class="text-gold-400">.</span></h2>
+                    <p class="text-gray-400 mt-4 max-w-md">A showcase of my technical projects, featuring blockchain innovations and security solutions.</p>
+                </div>
+                <a href="https://github.com/gkmanohar" target="_blank" class="hidden md:flex items-center gap-2 text-gold-400 hover:text-white transition-colors mt-4 md:mt-0 group" data-aos="fade-left">
+                    View GitHub <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                </a>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Project 1: Blockchain Land Registry -->
+                <div class="glass-card rounded-2xl overflow-hidden group flex flex-col h-full" data-aos="fade-up" data-aos-delay="0">
+                    <div class="relative h-64 overflow-hidden bg-gray-900">
+                        <!-- Project Image -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent z-10 opacity-60"></div>
+                        <img src="land.jpg" 
+                             onerror="this.src='https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800'" 
+                             alt="Blockchain Land Registry" 
+                             class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                        
+                        <!-- Floating Links -->
+                        <div class="absolute top-4 right-4 z-20 flex gap-2">
+                            <a href="https://github.com/gkmanohar/blockchain-ai-land-registry" target="_blank" class="p-2 bg-black/50 backdrop-blur-md rounded-full text-white hover:text-gold-400 hover:bg-black transition-all border border-white/10" title="View Source">
+                                <i data-lucide="github" class="w-5 h-5"></i>
+                            </a>
+                            <a href="https://blockchain-land-registry.onrender.com/" target="_blank" class="p-2 bg-black/50 backdrop-blur-md rounded-full text-white hover:text-gold-400 hover:bg-black transition-all border border-white/10" title="Live Demo">
+                                <i data-lucide="external-link" class="w-5 h-5"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="p-8 relative flex-1 flex flex-col">
+                        <div class="absolute -top-12 right-8 bg-gold-400 text-black font-bold text-xs px-3 py-1 rounded-full z-20 shadow-[0_0_15px_rgba(212,175,55,0.4)]">Production Ready</div>
+                        <h3 class="text-2xl font-bold text-white mb-2 group-hover:text-gold-400 transition-colors">Blockchain Land Registry</h3>
+                        <p class="text-gray-400 text-sm mb-6 leading-relaxed line-clamp-3">
+                            A decentralized land records system using ERC-721 NFTs. Features a modern dashboard, multi-language support, and smart contract ownership verification.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs font-mono text-gold-300 bg-gold-400/10 px-3 py-1 rounded-full border border-gold-400/20">Solidity</span>
+                            <span class="text-xs font-mono text-gold-300 bg-gold-400/10 px-3 py-1 rounded-full border border-gold-400/20">React</span>
+                            <span class="text-xs font-mono text-gold-300 bg-gold-400/10 px-3 py-1 rounded-full border border-gold-400/20">Ethereum</span>
+                        </div>
+                        <div class="mt-auto">
+                            <button onclick="openModal('project1')" class="text-sm font-bold text-gold-400 hover:text-white flex items-center gap-1 transition-colors">
+                                View Details <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                 <!-- Project 2: Robo-Navigator (UPDATED) -->
+                 <div class="glass-card rounded-2xl overflow-hidden group flex flex-col h-full" data-aos="fade-up" data-aos-delay="100">
+                    <div class="relative h-64 overflow-hidden bg-gray-900">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent z-10 opacity-60"></div>
+                        <!-- Placeholder Image for Robot -->
+                        <img src="robot.jpg" 
+                             onerror="this.src='https://images.unsplash.com/photo-1535378437803-91c8cfefac34?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'"
+                             alt="Robo-Navigator" 
+                             class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-8 relative flex-1 flex flex-col">
+                         <div class="absolute -top-12 right-8 bg-gold-400 text-black font-bold text-xs px-3 py-1 rounded-full z-20 shadow-[0_0_15px_rgba(212,175,55,0.4)]">IoT Prototype</div>
+                        <h3 class="text-2xl font-bold text-white mb-2 group-hover:text-gold-400 transition-colors">Robo-Navigator</h3>
+                        <p class="text-gray-400 text-sm mb-6 leading-relaxed line-clamp-3">
+                            A smart autonomous vehicle featuring dual-mode operation (Manual & Autonomous). Controlled via a custom Flutter app with real-time telemetry, GPS tracking, and obstacle avoidance using Arduino Mega.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs font-mono text-gold-300 bg-gold-400/10 px-3 py-1 rounded-full border border-gold-400/20">Flutter</span>
+                            <span class="text-xs font-mono text-gold-300 bg-gold-400/10 px-3 py-1 rounded-full border border-gold-400/20">Arduino</span>
+                            <span class="text-xs font-mono text-gold-300 bg-gold-400/10 px-3 py-1 rounded-full border border-gold-400/20">IoT</span>
+                        </div>
+                        <div class="mt-auto">
+                            <button onclick="openModal('project2')" class="text-sm font-bold text-gold-400 hover:text-white flex items-center gap-1 transition-colors">
+                                View Details <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                 <!-- Project 3: Agri Supply Chain (NEW) -->
+                 <div class="glass-card rounded-2xl overflow-hidden group flex flex-col h-full" data-aos="fade-up" data-aos-delay="200">
+                    <div class="relative h-64 overflow-hidden bg-gray-900">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent z-10 opacity-60"></div>
+                        <img src="agriculture.jpeg" 
+                             alt="Agri Supply Chain" 
+                             class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                        
+                         <!-- Floating Links -->
+                         <div class="absolute top-4 right-4 z-20 flex gap-2">
+                            <a href="https://github.com/gkmanohar/agri-supply-chain-platform" target="_blank" class="p-2 bg-black/50 backdrop-blur-md rounded-full text-white hover:text-gold-400 hover:bg-black transition-all border border-white/10" title="View Source">
+                                <i data-lucide="github" class="w-5 h-5"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="p-8 relative flex-1 flex flex-col">
+                        <div class="absolute -top-12 right-8 bg-gold-400 text-black font-bold text-xs px-3 py-1 rounded-full z-20 shadow-[0_0_15px_rgba(212,175,55,0.4)]">Supply Chain</div>
+                        <h3 class="text-2xl font-bold text-white mb-2 group-hover:text-gold-400 transition-colors">Agri Supply Chain Platform</h3>
+                        <p class="text-gray-400 text-sm mb-6 leading-relaxed line-clamp-3">
+                            A comprehensive technology platform to reduce post-harvest losses in India's agricultural supply chain using IoT, blockchain, and predictive analytics.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs font-mono text-gold-300 bg-gold-400/10 px-3 py-1 rounded-full border border-gold-400/20">React</span>
+                            <span class="text-xs font-mono text-gold-300 bg-gold-400/10 px-3 py-1 rounded-full border border-gold-400/20">Blockchain</span>
+                            <span class="text-xs font-mono text-gold-300 bg-gold-400/10 px-3 py-1 rounded-full border border-gold-400/20">AI/ML</span>
+                        </div>
+                        <div class="mt-auto">
+                            <button onclick="openModal('project3')" class="text-sm font-bold text-gold-400 hover:text-white flex items-center gap-1 transition-colors">
+                                View Details <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Modal -->
+    <div id="projectModal" class="modal-overlay">
+        <div class="modal-content relative">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white z-50">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            <div id="modalBody" class="p-8 md:p-12 text-gray-300">
+                <!-- Content Injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-32 relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-card rounded-3xl p-8 md:p-12 text-center border-gold-400/20" data-aos="zoom-in">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 font-mono">Let's Connect<span class="text-gold-400">.</span></h2>
+                <p class="text-gray-400 text-lg mb-8 max-w-xl mx-auto">
+                    I'm always open to discussing new projects, creative ideas or opportunities to be part of your visions.
+                </p>
+                
+                <div class="flex flex-col items-center gap-4">
+                    <!-- Updated to open Gmail web compose specifically -->
+                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=manoharkinggkone@gmail.com" target="_blank" class="inline-flex items-center gap-2 bg-gradient-to-r from-gold-400 to-gold-600 text-black font-bold px-8 py-4 rounded-full text-lg hover:shadow-[0_0_30px_rgba(212,175,55,0.4)] transition-all transform hover:-translate-y-1">
+                        <i data-lucide="mail" class="w-5 h-5"></i> Say Hello
+                    </a>
+                    <!-- ADDED VISIBLE EMAIL ADDRESS -->
+                    <p class="text-gold-400 font-mono tracking-wide select-all">manoharkinggkone@gmail.com</p>
+                </div>
+                
+                <div class="mt-12 flex justify-center gap-8">
+                    <a href="https://www.linkedin.com/in/raj-manohar-b608b4378/" target="_blank" class="text-gray-500 hover:text-white transition-colors transform hover:scale-110"><i data-lucide="linkedin" class="w-6 h-6"></i></a>
+                    <a href="https://www.instagram.com/gk_manohar_/" target="_blank" class="text-gray-500 hover:text-white transition-colors transform hover:scale-110"><i data-lucide="instagram" class="w-6 h-6"></i></a>
+                    <a href="https://github.com/gkmanohar" target="_blank" class="text-gray-500 hover:text-white transition-colors transform hover:scale-110"><i data-lucide="github" class="w-6 h-6"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-white/5 text-center text-gray-600 text-sm font-mono relative z-10 glass">
+        <p>Designed & Built by Gonnabathula Manohar.</p>
+        <p class="mt-1 opacity-50">© 2024. All rights reserved.</p>
+    </footer>
+
+    <!-- Three.js Background Animation Script -->
+    <script>
+        // 1. Scene Setup
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.getElementById('canvas-container').appendChild(renderer.domElement);
+
+        // 2. Create Particles
+        const geometry = new THREE.BufferGeometry();
+        const particlesCount = 700; // Number of gold specks
+        
+        const posArray = new Float32Array(particlesCount * 3);
+        
+        for(let i = 0; i < particlesCount * 3; i++) {
+            // Spread particles across a wide area
+            posArray[i] = (Math.random() - 0.5) * 15; 
+        }
+        
+        geometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+        
+        // Gold Color Material
+        const material = new THREE.PointsMaterial({
+            size: 0.02,
+            color: 0xD4AF37, // Gold
+            transparent: true,
+            opacity: 0.8,
+        });
+        
+        // 3. Create Mesh
+        const particlesMesh = new THREE.Points(geometry, material);
+        scene.add(particlesMesh);
+        
+        camera.position.z = 3;
+
+        // 4. Interaction
+        let mouseX = 0;
+        let mouseY = 0;
+        
+        document.addEventListener('mousemove', (event) => {
+            mouseX = event.clientX / window.innerWidth - 0.5;
+            mouseY = event.clientY / window.innerHeight - 0.5;
+        });
+
+        // 5. Animation Loop
+        const clock = new THREE.Clock();
+        
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            const elapsedTime = clock.getElapsedTime();
+            
+            // Rotate the entire particle system slowly
+            particlesMesh.rotation.y = elapsedTime * 0.05;
+            particlesMesh.rotation.x = elapsedTime * 0.02;
+            
+            // Gentle mouse parallax effect
+            particlesMesh.rotation.y += mouseX * 0.05;
+            particlesMesh.rotation.x += mouseY * 0.05;
+
+            renderer.render(scene, camera);
+        }
+        
+        animate();
+
+        // 6. Handle Resize
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // Initialize AOS (Scroll Animations)
+        AOS.init({
+            once: true,
+            offset: 100,
+            duration: 800,
+            easing: 'ease-out-cubic',
+        });
+
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Logic
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // --- PROJECT DATA & MODAL LOGIC ---
+        
+        const projectsData = {
+            'project1': {
+                title: "Blockchain Land Registry",
+                subtitle: "Production Ready System",
+                description: "A decentralized land records system built on Ethereum using ERC-721 NFTs. It solves the problem of fraudulent land transactions by creating an immutable, transparent record of ownership.",
+                image: "land.jpg",
+                features: [
+                    "<strong>Multi-Language Support:</strong> English, Spanish, Hindi with currency localization.",
+                    "<strong>Role-Based Access Control:</strong> Admin, Registrar, and User roles with specific permissions.",
+                    "<strong>Interactive Dashboard:</strong> Portfolio analytics, charts, and statistics.",
+                    "<strong>Smart Contract Integration:</strong> Secure ownership transfer using ERC-721 standard.",
+                    "<strong>Advanced Search:</strong> Filter by location, type, owner, and status."
+                ],
+                stats: [
+                    { label: "Properties", value: "15,420+" },
+                    { label: "Total Value Locked", value: "2,847.5 ETH" },
+                    { label: "Monthly Growth", value: "8.5%" },
+                    { label: "Cities Covered", value: "50+" }
+                ],
+                techStack: {
+                    frontend: ["React 18", "Material-UI v5", "React Router v6", "i18next", "Ethers.js v6"],
+                    backend: ["Node.js 18+", "Express.js", "Winston Logger", "CORS"],
+                    blockchain: ["Solidity 0.8.19", "Hardhat", "OpenZeppelin", "ERC-721"]
+                },
+                updates: [
+                     "New Visual Analytics on Dashboard (Trends, Radar Charts)",
+                     "Independent AI Assistant for property valuation",
+                     "Expanded demo dataset with 12+ properties"
+                ],
+                architecture: `
+┌──────────────┐    ┌──────────────┐    ┌──────────────┐
+│   Frontend   │    │   Backend    │    │  Blockchain  │
+│    (React)   │◄──►│  (Node.js)   │◄──►│  (Ethereum)  │
+└──────────────┘    └──────────────┘    └──────────────┘
+   Port 3000           Port 3001           Port 8545
+                `,
+                links: {
+                    source: "https://github.com/gkmanohar/blockchain-ai-land-registry",
+                    live: "https://blockchain-land-registry.onrender.com/"
+                }
+            },
+            'project2': {
+                title: "Robo-Navigator",
+                subtitle: "IoT Autonomous Vehicle",
+                description: "An innovative robotic vehicle showcasing dual-mode operation, offering both precise manual remote control and intelligent autonomous obstacle avoidance capabilities. The system seamlessly combines Embedded Systems (Arduino) with cutting-edge Mobile Application Development (Flutter).",
+                image: "robot.jpg",
+                features: [
+                    "<strong>Dual-Mode Operation:</strong> Switch seamlessly between Manual Control and Autonomous Navigation.",
+                    "<strong>Real-time Telemetry:</strong> Live dashboard showing Ultrasonic distance data and GPS coordinates.",
+                    "<strong>Obstacle Avoidance:</strong> \"Stop-Look-Decide\" algorithm to autonomously navigate around barriers.",
+                    "<strong>Custom Flutter App:</strong> A robust, cross-platform mobile interface for control and monitoring.",
+                    "<strong>GPS Integration:</strong> Precise location tracking using NEO-6M GPS module."
+                ],
+                techStack: {
+                    'App Development': ["Flutter", "Dart", "Google Maps API", "Bluetooth Serial"],
+                    'Embedded System': ["Arduino Mega 2560", "C++", "HC-SR04 Ultrasonic", "NEO-6M GPS"],
+                    'Communication': ["HC-06 Bluetooth Module", "UART Protocol"]
+                },
+                updates: [
+                    "Implemented robust data buffering to handle Bluetooth packet fragmentation.",
+                    "Upgraded to Arduino Mega for stable simultaneous GPS and Bluetooth communication.",
+                    "Integrated real-time proximity gauge visuals in the mobile dashboard."
+                ],
+                architecture: `
+┌──────────────┐      ┌──────────────┐      ┌──────────────┐
+│  Mobile App  │      │  Bluetooth   │      │   Arduino    │
+│  (Flutter)   │◄────►│   Module     │◄────►│     Mega     │
+│              │  RF  │   (HC-06)    │ UART │    (2560)    │
+└──────────────┘      └──────────────┘      └──────────────┘
+                `,
+                links: {
+                    // No live demo for hardware project usually, but you can add a YouTube link if you have one
+                    // source: "https://github.com/gkmanohar/robo-navigator" 
+                }
+            },
+            'project3': {
+                title: "Agri Supply Chain Platform",
+                subtitle: "Reducing Post-Harvest Losses",
+                description: "A comprehensive technology platform designed to reduce the 40% post-harvest losses in India's agricultural supply chain. It integrates IoT for monitoring storage conditions, Blockchain for immutable traceability from farm to fork, and AI for predictive analytics on spoilage and pricing.",
+                image: "agriculture.jpeg",
+                features: [
+                    "<strong>AI Price & Spoilage Predictor:</strong> Real-time spoilage alerts and price forecasting with 85%+ accuracy.",
+                    "<strong>Blockchain Traceability:</strong> NFT-based harvest badges for farm-to-fork tracking and transparency.",
+                    "<strong>Voice-based UI:</strong> Multilingual support (Telugu, Hindi, etc.) designed for farmers with low literacy.",
+                    "<strong>Smart Logistics:</strong> AI route planning, shared delivery suggestions, and carbon footprint tracking.",
+                    "<strong>Farmer Digital Wallet:</strong> Integrated crypto wallet with AGRI Token rewards and credit scoring.",
+                    "<strong>Community Co-op Governance:</strong> Democratic voting, treasury management, and shared resource booking."
+                ],
+                stats: [
+                    { label: "Loss Reduction", value: "30-40%" },
+                    { label: "Income Increase", value: "15-25%" },
+                    { label: "Visibility", value: "Real-time" },
+                    { label: "Authenticity", value: "Verified" }
+                ],
+                techStack: {
+                    frontend: ["React 18", "TypeScript", "Vite", "TailwindCSS", "Framer Motion"],
+                    backend: ["Node.js", "Express", "MongoDB", "Socket.IO", "JWT"],
+                    blockchain: ["Hardhat", "Solidity", "OpenZeppelin", "Ethers.js"],
+                    IoT: ["Simulated Sensors", "Real-time Streaming"],
+                    DevOps: ["Docker", "Docker Compose", "Multi-stage builds"]
+                },
+                updates: [
+                    "Digital Twin Simulations for storage and market scenarios.",
+                    "AI Negotiation Assistant for real-time price recommendations.",
+                    "Satellite Integration (NDVI) for crop health monitoring.",
+                    "Global NFT Export Marketplace for international trade."
+                ],
+                architecture: `
+┌─────────────────┐     ┌──────────────────┐     ┌─────────────────┐
+│   Frontend      │────▶│   Backend API    │────▶│    MongoDB      │
+│   (React + TS)  │     │   (Express + TS) │     │   (Database)    │
+└─────────────────┘     └──────────────────┘     └─────────────────┘
+        │                        │                          │
+        ▼                        ▼                          ▼
+┌─────────────────┐     ┌──────────────────┐     ┌─────────────────┐
+│   Blockchain    │     │  IoT Simulator   │     │  Socket.IO      │
+│   (Hardhat)     │     │  (Sensor Data)   │     │  (Real-time)    │
+└─────────────────┘     └──────────────────┘     └─────────────────┘
+                `,
+                links: {
+                    source: "https://github.com/gkmanohar/agri-supply-chain-platform"
+                }
+            }
+        };
+
+        function openModal(projectId) {
+            const data = projectsData[projectId];
+            if (!data) return;
+
+            const modal = document.getElementById('projectModal');
+            const body = document.getElementById('modalBody');
+            
+            // Helper to render tech stack
+            const renderTechSection = (title, items) => {
+                if (!items || items.length === 0) return '';
+                return `
+                    <div class="mb-4">
+                        <span class="text-sm text-gold-400 font-bold uppercase tracking-wider block mb-2">${title}</span>
+                        <div class="flex flex-wrap gap-2">
+                            ${items.map(t => `<span class="text-xs font-mono text-gray-300 bg-white/5 px-3 py-1 rounded border border-white/10">${t}</span>`).join('')}
+                        </div>
+                    </div>
+                `;
+            };
+
+            // Helper to render stats
+            const renderStats = (stats) => {
+                if (!stats) return '';
+                return `
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                        ${stats.map(s => `
+                            <div class="bg-white/5 rounded-xl p-4 border border-white/10 text-center">
+                                <div class="text-2xl font-bold text-white mb-1">${s.value}</div>
+                                <div class="text-xs text-gray-400 uppercase tracking-wide">${s.label}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            };
+
+            // Helper to render updates
+             const renderUpdates = (updates) => {
+                if (!updates) return '';
+                return `
+                    <div class="mt-8 pt-8 border-t border-white/10">
+                        <h3 class="text-xl font-bold text-white mb-4 flex items-center gap-2"><i data-lucide="zap" class="w-5 h-5 text-gold-400"></i> Advanced Features & Updates</h3>
+                        <ul class="space-y-2">
+                            ${updates.map(u => `<li class="flex items-start gap-2 text-sm text-gray-300"><span class="text-gold-400 mt-1">•</span> ${u}</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+            };
+            
+            // Build Modal Content
+            let techStackHTML = '';
+            if (data.techStack) {
+                // Iterate over keys to handle dynamic categories like "IoT", "DevOps"
+                for (const [category, techs] of Object.entries(data.techStack)) {
+                    // Capitalize first letter for better display if needed, though keys are usually fine
+                    techStackHTML += renderTechSection(category.charAt(0).toUpperCase() + category.slice(1), techs);
+                }
+            }
+
+            body.innerHTML = `
+                <div class="relative">
+                    <img src="${data.image}" alt="${data.title}" class="w-full h-64 md:h-80 object-cover rounded-xl mb-8 border border-white/10 shadow-2xl" onerror="this.src='https://images.unsplash.com/photo-1535378437803-91c8cfefac34?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80 rounded-xl"></div>
+                    <div class="absolute bottom-6 left-6 md:bottom-10 md:left-10">
+                        <h2 class="text-3xl md:text-5xl font-bold text-white mb-2 font-mono leading-tight">${data.title}</h2>
+                        <p class="text-gold-400 font-medium text-lg md:text-xl">${data.subtitle}</p>
+                    </div>
+                </div>
+
+                ${renderStats(data.stats)}
+                
+                <div class="grid md:grid-cols-3 gap-12">
+                    <div class="md:col-span-2 space-y-8">
+                        <div>
+                            <h3 class="text-xl font-bold text-white mb-4 flex items-center gap-2"><i data-lucide="info" class="w-5 h-5 text-gold-400"></i> Problem & Solution</h3>
+                            <p class="leading-relaxed text-gray-300 text-lg">${data.description}</p>
+                        </div>
+                        
+                        <div>
+                            <h3 class="text-xl font-bold text-white mb-4 flex items-center gap-2"><i data-lucide="star" class="w-5 h-5 text-gold-400"></i> Core Features</h3>
+                            <ul class="space-y-3">
+                                ${data.features.map(f => `
+                                    <li class="flex items-start gap-3 text-gray-300">
+                                        <div class="mt-1.5 min-w-[6px] h-[6px] rounded-full bg-gold-400"></div>
+                                        <span>${f}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+
+                         ${data.architecture ? `
+                            <div>
+                                <h3 class="text-xl font-bold text-white mb-4 flex items-center gap-2"><i data-lucide="layers" class="w-5 h-5 text-gold-400"></i> System Architecture</h3>
+                                <div class="bg-black/50 p-6 rounded-xl border border-white/10 font-mono text-xs md:text-sm text-gray-400 overflow-x-auto">
+                                    <pre>${data.architecture}</pre>
+                                </div>
+                            </div>
+                        ` : ''}
+
+                        ${renderUpdates(data.updates)}
+                    </div>
+
+                    <div class="md:col-span-1">
+                        <div class="glass p-6 rounded-xl border border-white/5 sticky top-4">
+                            <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-2"><i data-lucide="code-2" class="w-5 h-5 text-gold-400"></i> Tech Stack</h3>
+                            ${techStackHTML}
+                            
+                            <div class="mt-8 pt-6 border-t border-white/10">
+                                ${data.links?.live ? `
+                                <a href="${data.links.live}" target="_blank" class="block w-full text-center bg-white text-black font-bold py-3 rounded-lg hover:bg-gold-400 transition-colors mb-3 flex items-center justify-center gap-2">
+                                    <i data-lucide="external-link" class="w-4 h-4"></i> View Live Demo
+                                </a>` : ''}
+                                
+                                ${data.links?.source ? `
+                                <a href="${data.links.source}" target="_blank" class="block w-full text-center border border-white/20 text-white font-medium py-3 rounded-lg hover:bg-white/5 transition-colors flex items-center justify-center gap-2">
+                                    <i data-lucide="github" class="w-4 h-4"></i> Source Code
+                                </a>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            modal.classList.add('open');
+            document.body.style.overflow = 'hidden'; // Prevent scrolling background
+            lucide.createIcons(); // Re-init icons for modal content
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('projectModal');
+            modal.classList.remove('open');
+            document.body.style.overflow = 'auto'; // Restore scrolling
+        }
+
+        // Close modal when clicking outside content
+        document.getElementById('projectModal').addEventListener('click', (e) => {
+            if (e.target.id === 'projectModal') {
+                closeModal();
+            }
+        });
+
+    </script>
+</body>
+</html>
